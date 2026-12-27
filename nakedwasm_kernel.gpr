@@ -1,0 +1,41 @@
+project NakedWasm_Kernel is
+   for Languages use ("Ada", "Asm_Cpp");
+   for Target use "x86_64-elf";
+   for Runtime ("Ada") use Project'Project_Dir & "vendor/nakedcore/runtime";
+
+   for Source_Dirs use
+     ("src",
+      "vendor/nakedcore/src/core",
+      "vendor/nakedcore/src/boot",
+      "vendor/nakedcore/src/arch",
+      "vendor/nakedcore/src/arch/x86_64",
+      "vendor/nakedcore/src/drivers/serial",
+      "vendor/nakedcore/src/drivers/serial/x86_64",
+      "vendor/nakedcore/profiles/minimal");
+
+   for Object_Dir use "build/kernel/obj";
+   for Exec_Dir   use "build/kernel";
+   for Main       use ("nakedwasm_kernel_main.adb");
+
+   package Builder is
+      for Executable ("nakedwasm_kernel_main.adb") use "nakedwasm_kernel.elf";
+   end Builder;
+
+   package Compiler is
+      for Default_Switches ("Ada") use
+        ("-gnat2022", "-O1", "-gnatp", "-ffunction-sections", "-fdata-sections");
+      for Default_Switches ("Asm_Cpp") use ("-x", "assembler-with-cpp");
+   end Compiler;
+
+   package Binder is
+      for Default_Switches ("Ada") use ("-minimal");
+   end Binder;
+
+   package Linker is
+      for Default_Switches ("Ada") use
+        ("-nostdlib", "-no-pie", "-Wl,-u,_start",
+         "-T", Project'Project_Dir & "vendor/nakedcore/linker/x86_64.ld",
+         "-Wl,--gc-sections", "-Wl,--build-id=none");
+      for Trailing_Switches ("Ada") use ("-lgcc");
+   end Linker;
+end NakedWasm_Kernel;

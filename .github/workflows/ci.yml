@@ -1,0 +1,19 @@
+name: NakedWasm CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: alire-project/setup-alire@v4
+        with:
+          toolchain: gnat_native
+      - name: Build and run NakedWasm tests
+        run: |
+          gprbuild -P nakedwasm.gpr -p
+          ./build/bin/test_nakedwasm
