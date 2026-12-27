@@ -55,7 +55,7 @@ is
      Pre    => Buf'First = 1 and then Limit <= Buf'Last and then Pos <= Limit + 1
    is
       Shift : Natural := 0;
-      B     : Unsigned_8 := 0;
+      B     : Unsigned_8;
    begin
       Val := 0;
       for Step in 1 .. 5 loop
@@ -108,7 +108,7 @@ is
       M      : in out Module;
       Status : out Status_Code)
    is
-      Pos      : Positive := 1;
+      Pos      : Positive;
       Sec_ID   : Unsigned_8;
       Sec_Size : Unsigned_32;
       Sec_End  : Natural;
