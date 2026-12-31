@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="NakedWasm logo" width="128" height="128" />
+</p>
+
 # NakedWasm
 
 **Portable applications. Formally verifiable execution. Bounded resources. No conventional guest operating system.**

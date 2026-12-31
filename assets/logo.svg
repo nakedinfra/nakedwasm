@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="NakedWasm logo">
+  <defs>
+    <linearGradient id="bg_nakedwasm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1320"/>
+      <stop offset="100%" stop-color="#141C2E"/>
+    </linearGradient>
+    <linearGradient id="acc_nakedwasm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <radialGradient id="glow_nakedwasm" cx="50%" cy="42%" r="52%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#bg_nakedwasm)"/>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#glow_nakedwasm)"/>
+  <rect x="10" y="10" width="236" height="236" rx="50" fill="none" stroke="url(#acc_nakedwasm)" stroke-opacity="0.45" stroke-width="3"/>
+  <rect x="24" y="24" width="208" height="208" rx="38" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1.5"/>
+  <!-- Notched WebAssembly block with crisp W -->
+  <path d="M58 58 H102 A26 26 0 0 0 154 58 H198 V198 H58 Z" fill="url(#acc_nakedwasm)" fill-opacity="0.22" stroke="url(#acc_nakedwasm)" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M84 118 L99 170 L128 130 L157 170 L172 118" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
